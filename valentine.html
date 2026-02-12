@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            position: relative;
+            transition: transform 0.1s;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .heart {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .buttons {
+            margin-top: 40px;
+            position: relative;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        #noBtn {
+            background: #f44336;
+            color: white;
+            position: absolute;
+        }
+
+        #noBtn:hover {
+            background: #d32f2f;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #e91e63;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .explode {
+            animation: explode 0.5s ease-out;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(2);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        .success-message {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message h2 {
+            color: #e91e63;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        /* Confetti styles */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f44336;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div id="question">
+            <h1>Will You Be My Valentine?</h1>
+            <div class="heart">💖</div>
+            <p style="color: #666; font-size: 1.2em;">I promise to make every day special! 🌹</p>
+            
+            <div class="buttons" id="buttonsContainer">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No 😢</button>
+            </div>
+            
+            <div class="message" id="message"></div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h2>Yay! 🎉💖</h2>
+            <div class="heart">💝</div>
+            <p>
+                I'm so incredibly happy you said yes! You've just made me the happiest person in the world! 
+                Every moment with you feels like magic, and I can't wait to create countless beautiful memories together. 
+                You're not just my Valentine – you're my sunshine on cloudy days, my laughter when I need it most, 
+                and my favorite person to share both adventures and quiet moments with. 
+                Thank you for choosing to be mine. Here's to us, to love, and to all the wonderful days ahead! 
+                I promise to cherish you, make you smile, and remind you every day how special you are to me. 
+                Happy Valentine's Day, my Mabi! 💕✨🌹
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const container = document.getElementById('container');
+        const question = document.getElementById('question');
+        const successMessage = document.getElementById('successMessage');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+
+        let noClickCount = 0;
+        const messages = [
+            "You're better than that! 💕",
+            "Let's try again... I know you want to say yes! 😊"
+        ];
+
+        // Move button on hover
+        noBtn.addEventListener('mouseover', () => {
+            if (noClickCount < 2) {
+                moveButton();
+            }
+        });
+
+        // Handle No button clicks
+        noBtn.addEventListener('click', () => {
+            if (noClickCount < 2) {
+                message.textContent = messages[noClickCount];
+                message.style.display = 'block';
+                noClickCount++;
+                
+                if (noClickCount === 2) {
+                    // Shake container
+                    container.classList.add('shake');
+                    
+                    // Explode and remove No button
+                    setTimeout(() => {
+                        noBtn.classList.add('explode');
+                        setTimeout(() => {
+                            noBtn.remove();
+                        }, 500);
+                    }, 100);
+                    
+                    // Remove shake class
+                    setTimeout(() => {
+                        container.classList.remove('shake');
+                    }, 500);
+                }
+            }
+        });
+
+        // Handle Yes button click
+        yesBtn.addEventListener('click', () => {
+            question.style.display = 'none';
+            successMessage.style.display = 'block';
+            createConfetti();
+        });
+
+        // Move button to random position (avoiding Yes button)
+        function moveButton() {
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            const yesRect = yesBtn.getBoundingClientRect();
+            
+            let randomX, randomY;
+            let attempts = 0;
+            const maxAttempts = 50;
+            
+            // Keep trying until we find a position that doesn't overlap with Yes button
+            do {
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                
+                randomX = Math.random() * maxX - (maxX / 2);
+                randomY = Math.random() * maxY - (maxY / 2);
+                
+                // Calculate the position of No button relative to container
+                const noBtnLeft = containerRect.width / 2 + randomX;
+                const noBtnTop = containerRect.height / 2 + randomY;
+                const noBtnRight = noBtnLeft + btnRect.width;
+                const noBtnBottom = noBtnTop + btnRect.height;
+                
+                // Calculate Yes button position relative to container
+                const yesBtnLeft = yesRect.left - containerRect.left;
+                const yesBtnTop = yesRect.top - containerRect.top;
+                const yesBtnRight = yesBtnLeft + yesRect.width;
+                const yesBtnBottom = yesBtnTop + yesRect.height;
+                
+                // Add padding to avoid overlap
+                const padding = 20;
+                
+                // Check if No button overlaps with Yes button
+                const overlaps = !(noBtnRight + padding < yesBtnLeft || 
+                                  noBtnLeft - padding > yesBtnRight || 
+                                  noBtnBottom + padding < yesBtnTop || 
+                                  noBtnTop - padding > yesBtnBottom);
+                
+                if (!overlaps) {
+                    break;
+                }
+                
+                attempts++;
+            } while (attempts < maxAttempts);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#00bcd4', '#009688', '#4caf50', '#ffeb3b', '#ff9800', '#ff5722'];
+            const confettiCount = 150;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    
+                    // Random shapes
+                    if (Math.random() > 0.5) {
+                        confetti.style.borderRadius = '50%';
+                    }
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 4000);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
